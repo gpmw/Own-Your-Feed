@@ -61,6 +61,8 @@ sf publish --space YOUR_SPACE_SLUG --source-type direct-upload --remote --target
 
 ## Set up Resend receiving
 
+(Free account is fine for this)
+
 1. In a dedicated Resend account or team, go to **Emails → Receiving**. Open the inbound-address menu and copy the domain portion of the Resend-provided address, in the form `<id>.resend.app`. The starter polls the Receiving API, so a webhook and an outbound sending domain are unnecessary. [Resend inbound setup](https://resend.com/blog/inbound-emails)
 2. In Resend **API Keys**, create a **Full access** key for that dedicated account. The importer reads emails and attachments, which a Sending access key cannot do. [Resend key permissions](https://resend.com/docs/dashboard/api-keys/permissions)
 3. In the Space’s **Variables** settings, save `RESEND_INBOX_DOMAIN` with only the domain, without an email address or URL scheme. Save `RESEND_API_KEY` as a server-side **Secret**. Apply any pending runtime changes, then check that **Manage feed** shows the inbox as configured. Keep real values in the Space’s settings and the repo’s `.env.example` blank. [Spacefast variables and secrets](https://spacefast.com/docs/environment-variables/)
