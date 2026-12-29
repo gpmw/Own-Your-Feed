@@ -4,7 +4,44 @@ Own Your Feed turns emails from approved contributors into a community photo fee
 
 The owner uses **Manage feed**, the starter’s Pit Desk, to approve contributors, check the inbox, and delete posts. Contributors submit by email without an app account.
 
-## Install from GitHub into Spacefast
+## Option 1. Set up with an agent
+
+Create or select a private Spacefast Space, then give an agent access to this repository. Copy the prompt below and replace the bracketed values.
+
+```text
+Set up Own Your Feed in my Spacefast Space.
+
+Repository: [GitHub URL or local checkout path]
+Source branch or commit: [branch or commit, such as main]
+Destination Space: [Spacefast URL or team and Space slug]
+
+Use this repository at the specified revision as the source of truth.
+Read SETUP.md and inspect the project before changing anything. Confirm
+the exact Space and team. Use Spacefast’s supported GitHub connection
+or source import workflow for that Space. If I need to authorize the
+GitHub connection, guide me through it. Preserve the Space’s existing
+access settings. Check whether connecting or building would deploy to
+Live before taking either action, and use a preview-only workflow.
+
+Follow SETUP.md to configure Resend inbound email. Set
+RESEND_INBOX_DOMAIN to the Resend-provided receiving domain, and help me
+enter RESEND_API_KEY in that Space’s Variables as a server-side secret.
+Use Spacefast’s secure secret form or dashboard for the key. Never ask
+me to paste it in chat or put it in git, source files, commands, or logs.
+
+Preserve approved-sender email intake, Full and Compact views, photo
+galleries, caption links, and admin contributor management, inbox sync,
+and post deletion. Build a private preview from the exact source. Verify
+the feed, admin access, and email intake with a dedicated test inbox and
+sample content. If a test inbox is unavailable, report that gap. Share
+the preview link and the checks you completed.
+
+Stop at the verified preview. Ask for my explicit approval before any
+production deployment, including a push or action that would auto-deploy
+to Live.
+```
+
+## Option 2. Install manually from GitHub into Spacefast
 
 1. **Put the starter in a private GitHub repository.** Unzip the starter and add the contents of the `own-your-feed` folder at the repository root, including `spacefast.config.ts`, `sp/`, `.gitignore`, and the blank `.env.example`. Use `main` or your chosen production branch.
 2. **Create a private Space.** Choose the Spacefast team that should own the site and make sure you can sign in as the Space’s app admin. Check that **Share** shows **Private**.
