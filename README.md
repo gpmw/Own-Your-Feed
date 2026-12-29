@@ -61,7 +61,7 @@ sf publish --space YOUR_SPACE_SLUG --source-type direct-upload --remote --target
 
 ## Set up Resend receiving
 
-(Free account is fine for this)
+([Resend](https://resend.com/pricing) free account is fine for this)
 
 1. In a dedicated Resend account or team, go to **Emails → Receiving**. Open the inbound-address menu and copy the domain portion of the Resend-provided address, in the form `<id>.resend.app`. The starter polls the Receiving API, so a webhook and an outbound sending domain are unnecessary. [Resend inbound setup](https://resend.com/blog/inbound-emails)
 2. In Resend **API Keys**, create a **Full access** key for that dedicated account. The importer reads emails and attachments, which a Sending access key cannot do. [Resend key permissions](https://resend.com/docs/dashboard/api-keys/permissions)
