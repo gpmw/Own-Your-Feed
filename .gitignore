@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.spacefast/
+.DS_Store
+node_modules/
+sp/_generated/
+dist/
+build/
+coverage/
+*.log
+*.sqlite*
+*.sql
+*.tgz
+*.tar.gz
+*.zip
