@@ -2,7 +2,7 @@ import { db } from "spacepress/server";
 import { MAX_PHOTOS } from "../mail-images";
 
 type Dispatch = {
-  id: number; contributor: string; title: string; body: string; received: string; photoCount: number;
+  id: number; contributor: string; title: string; body: string; received: string; sent?: string | null; photoCount: number;
 };
 
 export function PhotoGallery({ id, title, count }: { id: number; title: string; count: number }) {
@@ -88,8 +88,19 @@ function Caption({ body }: { body: string }) {
   );
 }
 
+function DispatchDate({ post }: { post: Dispatch }) {
+  const date = new Date(post.sent || post.received);
+  const local = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Edmonton",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+  return <time dateTime={local}>{local}</time>;
+}
+
 function DispatchByline({ post }: { post: Dispatch }) {
-  return <p className="kicker">{post.contributor} · <time dateTime={post.received}>{post.received.slice(0, 10)}</time></p>;
+  return <p className="kicker">{post.contributor} · <DispatchDate post={post} /></p>;
 }
 
 function DispatchBody({ post }: { post: Dispatch }) {
@@ -123,7 +134,7 @@ export function Feed({ posts, cursor, compact = false }: { posts: Dispatch[]; cu
             <details className="entry entry-compact" key={post.id}>
               <summary>
                 {post.title}{" "}
-                <span className="compact-byline">{post.contributor} · <time dateTime={post.received}>{post.received.slice(0, 10)}</time></span>
+                <span className="compact-byline">{post.contributor} · <DispatchDate post={post} /></span>
               </summary>
               <div className="entry-expanded">
                 <DispatchByline post={post} />
