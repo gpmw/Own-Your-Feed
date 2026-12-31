@@ -15,6 +15,7 @@ export const dispatches = table({
   title: f.text().max(140),
   body: f.text().max(6000),
   received: f.text().max(35),
+  sent: f.text().max(35).optional(),
   photoCount: f.integer().default(0),
   ready: f.boolean().default(false),
   withdrawn: f.boolean().default(false).access({ read: "admin" }),
