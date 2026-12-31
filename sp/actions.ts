@@ -67,6 +67,7 @@ export const deleteDispatch = mutation(
         body: "",
         contributor: "",
         received: "",
+        sent: null,
         ready: false,
         photoCount: 0,
         withdrawn: true,
