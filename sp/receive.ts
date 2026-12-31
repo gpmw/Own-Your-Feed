@@ -19,10 +19,43 @@ type Message = {
   from: string;
   to: string[];
   created_at: string;
+  headers?: Record<string, string> | null;
   subject: string;
   text?: string | null;
   attachments?: { id: string; content_type: string; content_disposition?: string }[];
 };
+
+// Resend normalizes email headers into a map. Accept a single top-level Date.
+export function senderEmailDate(headers: Message["headers"], receiptTime: number): string | null {
+  if (!headers || typeof headers !== "object") return null;
+  let value = "";
+  let found = false;
+  for (const name of Object.keys(headers)) {
+    if (name.toLowerCase() !== "date") continue;
+    const candidate = headers[name];
+    if (found || typeof candidate !== "string" || candidate.length > 256) return null;
+    found = true;
+    value = candidate.replace(/\r\n[ \t]+/g, " ").trim();
+  }
+
+  // Parse the common RFC 5322 form with an explicit numeric time zone.
+  const parts = value.match(/^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),[ \t]+)?(\d{1,2})[ \t]+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \t]+(\d{4})[ \t]+(\d{2}):(\d{2})(?::(\d{2}))?[ \t]+([+-])(\d{2})(\d{2})(?:[ \t]+\([^()\r\n]*\))?$/i);
+  if (!parts) return null;
+  if (Number(parts[3]) < 1900 || Number(parts[8]) > 23 || Number(parts[9]) > 59) return null;
+  const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const month = String(months.indexOf(parts[2].toLowerCase()) + 1).padStart(2, "0");
+  const calendar = parts[3] + "-" + month + "-" + parts[1].padStart(2, "0") +
+    "T" + parts[4] + ":" + parts[5] + ":" + (parts[6] || "00");
+  const date = new Date(calendar + "Z");
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 19) !== calendar) return null;
+  const offset = (Number(parts[8]) * 60 + Number(parts[9])) * (parts[7] === "+" ? 1 : -1);
+  const sentTime = date.getTime() - offset * 60 * 1000;
+
+  // Keep sender clock errors and deliberately misleading dates out of the feed.
+  const day = 24 * 60 * 60 * 1000;
+  if (sentTime > receiptTime + day || sentTime < receiptTime - 30 * day) return null;
+  return new Date(sentTime).toISOString();
+}
 
 type Attachment = {
   id: string;
@@ -125,6 +158,7 @@ export const receiveDispatches = job({ retries: 0 }, async ({ db }, _input: { so
             title: title || "Untitled dispatch",
             body,
             received: received.toISOString(),
+            sent: senderEmailDate(details.headers, received.getTime()),
             photoCount: 0,
             ready: false,
           });
