@@ -88,5 +88,8 @@ code{overflow-wrap:anywhere}
 .dispatch-detail h1{font:700 clamp(28px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:0 0 17px}
 .dispatch-links,.copy-post-link{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .dispatch-links{margin-top:16px;font-size:14px}
-.copy-post-link button{min-height:44px}
+.copy-post-link button{position:relative;min-height:38px;padding:7px 13px 7px 33px;border:1px solid var(--rule);border-radius:999px;--copy-surface:var(--paper);background:var(--copy-surface);color:var(--ink);font-weight:600;line-height:1.3}
+.copy-post-link button:hover{--copy-surface:#efeee9;border-color:var(--muted)}
+.copy-post-link button::before,.copy-post-link button::after{content:"";position:absolute;top:50%;left:12px;width:9px;height:9px;border:1px solid currentColor;border-radius:2px;background:var(--copy-surface);transform:translateY(calc(-50% - 2px));pointer-events:none}
+.copy-post-link button::after{transform:translate(3px,calc(-50% + 1px))}
 .copy-post-link [role=status]{color:var(--muted)}
