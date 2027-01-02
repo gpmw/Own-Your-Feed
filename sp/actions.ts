@@ -50,6 +50,31 @@ export const getDispatchPhoto = query({ access: "anyone", agents: false }, async
   return { mime, encoded };
 });
 
+export const addDispatchLike = mutation(
+  { access: "anyone", agents: false, rateLimit: "15/min" },
+  async ({ db }, input: { id: number; browserToken: string; liked?: boolean }) => {
+    const id = input.id;
+    if (!Number.isInteger(id) || id < 1 || id > 999999999 ||
+        !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(input.browserToken)) {
+      throw new HttpError(422, "invalid_like", "Invalid like request.");
+    }
+    const post = await db.dispatches.get(id);
+    if (!post || !post.ready) throw new HttpError(404, "dispatch_not_found", "Dispatch unavailable.");
+    const key = { dispatchId: id, browserToken: input.browserToken };
+    const matches = await db.system.dispatchLikes.list({ where: key, columns: { id: true }, limit: 1 });
+    const previous = matches[0];
+    const liked = input.liked !== false;
+    if (liked && !previous) {
+      await db.system.dispatchLikes.create(key);
+    }
+    if (!liked && previous) {
+      await db.system.dispatchLikes.delete(previous.id);
+    }
+    const count = await db.system.dispatchLikes.count({ where: { dispatchId: id } });
+    return { count, liked };
+  },
+);
+
 export const deleteDispatch = mutation(
   { access: "admin", rateLimit: "10/min", destructive: true, agents: false },
   async ({ db }, input: { id: number; confirm?: string }) => {
@@ -77,6 +102,11 @@ export const deleteDispatch = mutation(
     while (photos.length > 0) {
       for (const photo of photos) await db.dispatchPhotos.delete(photo.id);
       photos = await db.dispatchPhotos.list({ where: { dispatchId: post.id }, columns: { id: true }, limit: 20 });
+    }
+    let likes = await db.dispatchLikes.list({ where: { dispatchId: post.id }, columns: { id: true }, limit: 20 });
+    while (likes.length > 0) {
+      for (const like of likes) await db.dispatchLikes.delete(like.id);
+      likes = await db.dispatchLikes.list({ where: { dispatchId: post.id }, columns: { id: true }, limit: 20 });
     }
     return { ok: true };
   },

@@ -44,3 +44,9 @@ export const dispatchPhotos = table({
   height: f.integer(),
 }, { softDelete: false, access: ownerOnly })
   .index(["dispatchId", "position"], { unique: true });
+
+export const dispatchLikes = table({
+  dispatchId: f.integer(),
+  browserToken: f.text().max(36),
+}, { softDelete: false, access: ownerOnly })
+  .index(["dispatchId", "browserToken"], { unique: true });

@@ -93,3 +93,8 @@ code{overflow-wrap:anywhere}
 .copy-post-link button::before,.copy-post-link button::after{content:"";position:absolute;top:50%;left:12px;width:9px;height:9px;border:1px solid currentColor;border-radius:2px;background:var(--copy-surface);transform:translateY(calc(-50% - 2px));pointer-events:none}
 .copy-post-link button::after{transform:translate(3px,calc(-50% + 1px))}
 .copy-post-link [role=status]{color:var(--muted)}
+.like-post{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.like-post button{min-height:38px;padding:7px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;line-height:1.3}
+.like-post button:hover{background:#efeee9;border-color:var(--muted)}
+.like-post button:disabled{cursor:default;color:var(--muted)}
+.like-post [role=status]{color:var(--muted)}

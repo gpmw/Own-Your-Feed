@@ -1,6 +1,7 @@
 import { db } from "spacepress/server";
 import { MAX_PHOTOS } from "../mail-images";
 import { CopyPostLink } from "../components/copy-post-link";
+import { LikePost } from "../components/like-post";
 
 type Dispatch = {
   id: number; contributor: string; title: string; body: string; received: string; sent?: string | null; photoCount: number;
@@ -114,6 +115,7 @@ export function DispatchBody({ post, showPermalink = true }: { post: Dispatch; s
         {post.photoCount > 0 && <a href={"/photos/" + post.id + "/"}>Open dispatch photos</a>}
         {showPermalink && <a href={href}>Open dispatch</a>}
         <CopyPostLink href={href} />
+        <LikePost id={post.id} />
       </div>
     </>
   );
