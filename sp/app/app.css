@@ -84,3 +84,9 @@ code{overflow-wrap:anywhere}
 .photo-page h1{font-size:28px;letter-spacing:-.04em;line-height:1.1;margin:0 0 14px}
 @media(max-width:500px){.photo-page{padding:10px}.photo-page h1{font-size:22px}}
 .shell:has(.photo-page)>.bar,.shell:has(.photo-page)>.footer{display:none}
+.dispatch-detail{margin-bottom:52px}
+.dispatch-detail h1{font:700 clamp(28px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:0 0 17px}
+.dispatch-links,.copy-post-link{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.dispatch-links{margin-top:16px;font-size:14px}
+.copy-post-link button{min-height:44px}
+.copy-post-link [role=status]{color:var(--muted)}

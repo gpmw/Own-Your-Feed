@@ -1,5 +1,6 @@
 import { db } from "spacepress/server";
 import { MAX_PHOTOS } from "../mail-images";
+import { CopyPostLink } from "../components/copy-post-link";
 
 type Dispatch = {
   id: number; contributor: string; title: string; body: string; received: string; sent?: string | null; photoCount: number;
@@ -99,16 +100,21 @@ function DispatchDate({ post }: { post: Dispatch }) {
   return <time dateTime={local}>{local}</time>;
 }
 
-function DispatchByline({ post }: { post: Dispatch }) {
+export function DispatchByline({ post }: { post: Dispatch }) {
   return <p className="kicker">{post.contributor} · <DispatchDate post={post} /></p>;
 }
 
-function DispatchBody({ post }: { post: Dispatch }) {
+export function DispatchBody({ post, showPermalink = true }: { post: Dispatch; showPermalink?: boolean }) {
+  const href = "/posts/" + post.id + "/";
   return (
     <>
       <PhotoGallery id={post.id} title={post.title} count={post.photoCount} />
       {post.body && <Caption body={post.body} />}
-      {post.photoCount > 0 && <a href={"/photos/" + post.id + "/"}>Open dispatch photos</a>}
+      <div className="dispatch-links">
+        {post.photoCount > 0 && <a href={"/photos/" + post.id + "/"}>Open dispatch photos</a>}
+        {showPermalink && <a href={href}>Open dispatch</a>}
+        <CopyPostLink href={href} />
+      </div>
     </>
   );
 }
